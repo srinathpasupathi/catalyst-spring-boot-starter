@@ -59,7 +59,7 @@ You need a Catalyst project, the Catalyst CLI (`npm install -g zcatalyst-cli`, t
 
    On Windows, also change `./mvnw` to `mvnw.cmd` in the `predeploy` line.
 
-3. Link the folder to your project. Keep the existing `catalyst.json` if it asks.
+3. Link the folder to your project. Check afterwards that the content of `catalyst.json` is unchanged. The project ID is in the [General settings](https://docs.catalyst.zoho.com/en/getting-started/set-up-a-catalyst-project/general-settings/) of your project, and the org ID is part of the [console URL](https://docs.catalyst.zoho.com/en/getting-started/catalyst-organizations/).
 
    ```sh
    catalyst init --org YOUR_ORG_ID -p YOUR_PROJECT_ID -ni
@@ -136,7 +136,7 @@ Do this in every request, name the scope, and pass `project` to each service cla
 ## Move your own Spring Boot app
 
 - [ ] **Port.** Set `server.port=${X_ZOHO_CATALYST_LISTEN_PORT:9000}` and `server.address=0.0.0.0` in `application.properties`.
-- [ ] **Start time.** AppSail stops an instance that [does not listen within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/). Two options in `command` make the JVM start with less work: `-XX:TieredStopAtLevel=1` and `-XX:+UseSerialGC`. For a larger app, try `spring.main.lazy-initialization=true` and more `memory`, and do not run long migrations at the start. This small app was ready 1.4 seconds after its process started, with 512 MB.
+- [ ] **Start time.** AppSail stops an instance that [does not listen within 10 seconds](https://docs.catalyst.zoho.com/en/serverless/help/appsail/appsail-basics/) by default. Two options in `command` make the JVM start with less work: `-XX:TieredStopAtLevel=1` and `-XX:+UseSerialGC`. For a larger app, try `spring.main.lazy-initialization=true` and more `memory`, and do not run long migrations at the start. This small app was ready 1.4 seconds after its process started, with 512 MB.
 - [ ] **Java version.** `stack` in `app-config.json` and `java.version` in `pom.xml` have to match. AppSail [has Java 8, 11, 17, 21 and 25](https://docs.catalyst.zoho.com/en/serverless/help/appsail/catalyst-managed-runtimes/key-concepts/). This app was tested with 17 only.
 - [ ] **Build folder.** The CLI uploads everything in `build_path`. Let Maven put the runnable jar in a folder of its own, as `pom.xml` does here, not in `target` with all the class files.
 - [ ] **Bodies without `Content-Length`.** AppSail forwarded request bodies in chunks, without that header, on 25 December 2026. Do not require it. Limit the size while reading, as `RequestGuard` does.
