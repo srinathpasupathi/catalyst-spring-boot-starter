@@ -164,6 +164,15 @@ Do this in every request, name the scope, and pass `project` to each service cla
 - Your app needs connections that stay open, such as WebSockets. A request has to finish within 30 seconds.
 - You only need one or two small endpoints. A Catalyst function is less to look after.
 
+## Related examples
+
+- [catalyst-django-starter](https://github.com/srinathpasupathi/catalyst-django-starter): deploy a Django app, or move your own
+- [catalyst-express-starter](https://github.com/srinathpasupathi/catalyst-express-starter): deploy an Express app, or move your own
+- [catalyst-flask-starter](https://github.com/srinathpasupathi/catalyst-flask-starter): deploy a Flask app, or move your own
+- [catalyst-crud-quickstart](https://github.com/srinathpasupathi/catalyst-crud-quickstart): start here: the smallest REST API with a database
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
+
 ## License
 
 MIT. `mvnw` and `mvnw.cmd` are part of Apache Maven Wrapper, under the Apache License 2.0.
