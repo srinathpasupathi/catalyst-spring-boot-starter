@@ -1,0 +1,27 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spring_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: ./mvnw -B clean package
+      # The jar must start and answer with nothing but what is inside it.
+      - run: |
+          java -jar target/appsail/app.jar &
+          for second in $(seq 60); do
+            curl --fail --silent http://127.0.0.1:9000/health && exit 0
+            kill -0 $! || exit 1
+            sleep 1
+          done
+          exit 1

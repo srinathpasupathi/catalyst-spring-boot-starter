@@ -1,0 +1,9 @@
+.catalystrc
+.build/
+node_modules/
+target/
+*.log
+.env
+# Has your API key in it
+spring_app/app-config.json
+REPO.json

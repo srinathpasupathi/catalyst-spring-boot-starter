@@ -1,0 +1,13 @@
+{
+  "command": "java -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -jar app.jar",
+  "stack": "java17",
+  "platform": "javase",
+  "build_path": "./target/appsail",
+  "memory": 512,
+  "env_variables": {
+    "NOTES_API_KEY": "replace-me"
+  },
+  "scripts": {
+    "predeploy": "./mvnw -q -DskipTests clean package"
+  }
+}

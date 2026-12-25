@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>com.example</groupId>
+  <artifactId>notes</artifactId>
+  <version>1.0.0</version>
+
+  <properties>
+    <!-- Has to match "stack" in app-config.json (java17). -->
+    <java.version>17</java.version>
+    <!-- The Catalyst SDK 2.6.0 needs this one. Spring Boot would choose an older version. -->
+    <jackson-2-bom.version>2.23.0</jackson-2-bom.version>
+  </properties>
+
+  <repositories>
+    <!-- The Catalyst Java SDK is published here, not in Maven Central. -->
+    <repository>
+      <id>zoho</id>
+      <url>https://maven.zohodl.com</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.zoho.catalyst</groupId>
+      <artifactId>java-sdk</artifactId>
+      <version>2.6.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>app</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <!-- A folder with nothing but the runnable jar. The CLI uploads this folder. -->
+          <outputDirectory>${project.build.directory}/appsail</outputDirectory>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
