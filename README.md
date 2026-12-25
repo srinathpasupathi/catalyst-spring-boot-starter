@@ -142,7 +142,7 @@ Do this in every request, name the scope, and pass `project` to each service cla
 - [ ] **Bodies without `Content-Length`.** AppSail forwarded request bodies in chunks, without that header, on 25 December 2026. Do not require it. Limit the size while reading, as `RequestGuard` does.
 - [ ] **No lasting local disk.** Instances come and go, and there can be several at once. H2 files, uploads and sessions in memory get lost. Use Data Store for rows and Stratus for files.
 - [ ] **Configuration.** Put settings in `env_variables` in `app-config.json` and read them with `${NAME}` in `application.properties`. Do not commit that file. Keep all variables in it, because a deploy can replace the ones that you added in the console.
-- [ ] **Long requests.** AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/). Move longer work to a job function. `@Scheduled` methods run only while an instance is up, and in each instance: use Job Scheduling instead.
+- [ ] **Long requests.** AppSail stops a request [after 30 seconds](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-resource-limits/) by default. Move longer work to a job function. `@Scheduled` methods run only while an instance is up, and in each instance: use Job Scheduling instead.
 - [ ] **Health check.** Keep one open route that does not call a database, like `/health`. Use it after a deploy and for your uptime monitor.
 - [ ] **Logs.** Spring Boot logs to standard output, which is what you want. In the console, open DevOps, then Logs, set Log Type to Application and [select the service](https://docs.catalyst.zoho.com/en/faq/serverless/appsail-execution-failed/). Standard error shows up there too.
 
@@ -154,15 +154,19 @@ Do this in every request, name the scope, and pass `project` to each service cla
 - After a broken connection the SDK sends a call again, inserts too, and waits some seconds in between. An insert can then report a duplicate for your own row. The app stores a random `owner_token` in each row to tell the difference.
 - ZCQL `=` ignores upper and lower case, but a unique column does not (measured on 25 December 2026 in the Development environment). The app stores every slug in lower case. Do the same with any key that people type.
 - Two requests can ask for the same slug at the same time. The insert into the unique column decides, not a check beforehand. Without **Is Unique** on `slug`, both would be saved.
-- In ZCQL, `LIMIT 1, 20` starts at the first row. One SELECT returns at most 300 rows.
+- In ZCQL, `LIMIT 1, 20` starts at the first row. One SELECT returns at most 300 rows by default.
 - Notes that are added while you page move the others down, so a note can show up twice.
 - Anyone with the API key can read and add everything. There are no users or roles.
 
 ## When not to use this
 
 - Your app needs JPA, Hibernate or a JDBC database. Data Store has its own query language, ZCQL, and this starter has no JDBC part.
-- Your app needs connections that stay open, such as WebSockets. A request has to finish within 30 seconds.
+- Your app needs connections that stay open, such as WebSockets. A request has to finish within 30 seconds by default.
 - You only need one or two small endpoints. A Catalyst function is less to look after.
+
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
 
 ## Related examples
 
